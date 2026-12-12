@@ -1,4 +1,4 @@
-# TV Remote · Movie Night (version 0.3.1)
+# TV Remote · Movie Night (version 0.4.0)
 
 Control your smart TV from your Windows laptop over home Wi‑Fi, and pick films from your movies list.
 Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the remote opens only on your laptop.
@@ -11,10 +11,12 @@ Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the rem
 
 | Folder / file | What it is |
 |---|---|
-| `start.bat` | Double-click to start the remote |
+| `start.bat` | Double-click to start the remote (laptop only) |
+| `start-with-phone.bat` | Same, but your Android phone can use the remote too (home Wi‑Fi only) |
 | `app/main.py` | The small web server that runs the remote |
 | `app/tvs/lg.py` | Everything the LG TV can do. **New functions go here** |
-| `app/web/remote.html` | The remote page you see. **New buttons go here** |
+| `app/web/remote.html` | The remote page you see (laptop and phone). **New buttons go here** |
+| `app/web/pin.html` | The page where a new phone types the PIN |
 | `app/movies.py` | Reads your movies list website |
 | `app/settings.py` | Settings (version, port, movies list address) |
 | `data/` | Your private files: TV address, pairing key, saved movies list. Never uploaded |
@@ -44,8 +46,14 @@ Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the rem
 
 A new TV brand = a new file in `app/tvs/` (for example `samsung.py`) with the same `run_command`.
 
+## Use it from your phone
+
+Double-click `start-with-phone.bat`, then follow **Part D** in [How to use](docs/HOW-TO-USE.md). Your phone needs the same home Wi‑Fi, and the laptop must be on.
+
 ## Security
 
 - The remote page opens only on this laptop, and a secret code stops other websites from pressing buttons.
 - The TV only obeys devices you accepted on the TV screen.
-- To remove the laptop's access, delete the files in `data/`.
+- A phone must type a 6-number PIN from the laptop once. Each PIN works once. 5 wrong tries make a new PIN.
+- Phone mode is off unless you start with `start-with-phone.bat`.
+- To remove all access (laptop and phones), delete the files in `data/`.

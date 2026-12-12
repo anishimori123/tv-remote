@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Remote: allow this phone</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;background:#16181d;color:#eee;display:flex;justify-content:center;padding:30px 16px;margin:0}
+ main{max-width:340px;text-align:center} input{font-size:28px;letter-spacing:6px;text-align:center;width:200px;padding:10px;border-radius:10px;border:1px solid #555;background:#222;color:#eee}
+ button{font-size:18px;padding:12px 30px;margin-top:14px;border-radius:10px;border:1px solid #444;background:#1f3b5c;color:#eee}
+ .err{color:#ff8080}
+</style></head>
+<body><main>
+ <h1>📱 Allow this phone</h1>
+ <p>Look at the black window on your laptop. Type the 6-number <b>PIN</b> shown there.</p>
+ <input id="pin" inputmode="numeric" maxlength="6" autocomplete="off"><br>
+ <button onclick="send()">Allow</button>
+ <p id="msg"></p>
+</main>
+<script>
+async function send(){
+  const r = await (await fetch('/api/pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.getElementById('pin').value})})).json();
+  if (r.ok) location.reload(); else { const m=document.getElementById('msg'); m.textContent=r.error; m.className='err'; }
+}
+</script></body></html>

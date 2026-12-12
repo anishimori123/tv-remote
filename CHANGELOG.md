@@ -2,6 +2,13 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.4.0 (2026-12-12, 21:35). About 20 minutes
+
+- Phone remote: `start-with-phone.bat` lets an Android phone on the same home Wi‑Fi open the remote in Chrome. A phone types a one-time PIN from the laptop once.
+- The page now fits phone screens (big thumb buttons), and has an app icon for "Add to Home screen".
+- Why: Atsu wants to use the remote from the phone, at home only.
+- Tested here with an emulated Pixel 7: wrong PIN refused, right PIN lets the phone in, phone without PIN blocked. Not tested with the real TV yet.
+
 ## 0.3.1 (2026-12-12, 21:25). About 10 minutes
 
 - Added a step-by-step guide: `docs/HOW-TO-USE.md` (setup, daily use, every button, fixing problems). Linked at the top of the README.

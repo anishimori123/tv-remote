@@ -92,5 +92,40 @@ Keyboard shortcuts: arrow keys move, **Enter** = OK, **Backspace** = Back.
 
 ---
 
+## Part D: Use your Android phone as the remote
+
+Works only at home, on the same Wi‑Fi as the laptop. The laptop must stay on.
+
+### D1. Start in phone mode (on the laptop)
+1. Open **Documents** > **tv-remote**.
+2. Double-click **start-with-phone.bat**.
+3. The first time, Windows may ask "Allow access?" for Python. Tick **Private networks**, then click **Allow access**. (This lets your phone reach the laptop at home. Don't tick Public networks.)
+4. The black window shows two things. Keep it open:
+   - an address like `http://192.168.1.20:8765`
+   - a **PIN** with 6 numbers
+
+### D2. Allow your phone (one time)
+1. On the phone, connect to your home Wi‑Fi.
+2. Open **Chrome**.
+3. Type the address from the black window in the top bar, for example `192.168.1.20:8765`, and go.
+4. ✅ You see "📱 Allow this phone".
+5. Type the PIN from the black window and tap **Allow**.
+6. ✅ Success: the remote appears on your phone.
+
+### D3. Put an icon on your phone's home screen
+1. In Chrome, tap the **⋮** menu (top right).
+2. Tap **Add to Home screen**, then **Add**.
+3. ✅ A "TV Remote" icon is on your phone. Next time, start `start-with-phone.bat` on the laptop and tap the icon.
+
+### If the phone can't open the page
+| What you see | What to do |
+|---|---|
+| "This site can't be reached" | Check the phone is on home Wi‑Fi (not mobile data). Check the black window is open and was started with **start-with-phone.bat** |
+| Still can't reach it | Windows Firewall may block it: Start > type `Allow an app through Windows Firewall` > find **Python** > tick **Private** > OK |
+| "Wrong PIN" | Look at the black window again: after a phone is allowed or after 5 wrong tries, the PIN changes |
+| The address changed | The laptop's address can change after a router restart. Use the new one from the black window and add the icon again |
+
+---
+
 ## Remove the laptop's access to the TV
-Delete everything inside the `data` folder (but keep the folder). The TV will ask for **Accept** again next time.
+Delete everything inside the `data` folder (but keep the folder). The TV will ask for **Accept** again, and every phone must type a new PIN.

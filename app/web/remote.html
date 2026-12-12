@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV Remote · Movie Night</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg">
+<meta name="theme-color" content="#16181d">
 <style>
   body { font-family: Segoe UI, Arial, sans-serif; background:#16181d; color:#eee; margin:0; display:flex; justify-content:center; gap:24px; flex-wrap:wrap; }
   main { width: 340px; padding: 20px; }
@@ -30,6 +33,16 @@
   input { font-size:16px; padding:8px; width:180px; border-radius:8px; border:1px solid #555; background:#222; color:#eee; }
   #msg { min-height: 20px; margin: 10px 0; font-size: 14px; }
   .err { color:#ff8080; } .good { color:#8f8; }
+  /* Phones: everything fits the screen width, big buttons for thumbs */
+  @media (max-width: 640px) {
+    body { gap: 0; }
+    main, #films { width: 100%; box-sizing: border-box; padding: 14px; }
+    button { width: 30vw; max-width: 120px; padding: 16px 0; }
+    .ok { width: 30vw; height: 30vw; max-width:120px; max-height:120px; }
+    .wide { width: 92vw; max-width: none; }
+    #list { max-height: none; }
+    .film .acts button { width: auto; max-width: none; padding: 10px 12px; margin: 4px 4px 0 0; }
+  }
 </style>
 </head>
 <body>
