@@ -2,6 +2,11 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.3.1 (2026-12-12, 21:25). About 10 minutes
+
+- Added a step-by-step guide: `docs/HOW-TO-USE.md` (setup, daily use, every button, fixing problems). Linked at the top of the README.
+- Why: Atsu asked for usage steps in the repo.
+
 ## 0.3.0 (2026-12-12, 21:20). About 15 minutes
 
 - New name: TV Remote (works with more brands later). Saved on GitHub.

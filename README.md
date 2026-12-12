@@ -1,7 +1,9 @@
-# TV Remote · Movie Night (version 0.3.0)
+# TV Remote · Movie Night (version 0.3.1)
 
 Control your smart TV from your Windows laptop over home Wi‑Fi, and pick films from your movies list.
 Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the remote opens only on your laptop.
+
+👉 **New here? Read the step-by-step guide: [How to use](docs/HOW-TO-USE.md)**
 
 ![Screenshot](docs/screenshot.png)
 
@@ -16,10 +18,10 @@ Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the rem
 | `app/movies.py` | Reads your movies list website |
 | `app/settings.py` | Settings (version, port, movies list address) |
 | `data/` | Your private files: TV address, pairing key, saved movies list. Never uploaded |
-| `docs/` | Screenshots |
+| `docs/` | The how-to-use guide and screenshots |
 | `CHANGELOG.md` | What changed in each version |
 
-## How to start
+## Quick start (full steps in [How to use](docs/HOW-TO-USE.md))
 
 1. Install **Python 3.13** from the Microsoft Store (free). Success: `python --version` in Command Prompt shows `Python 3.13...`.
 2. Find your TV address: TV **Settings > All Settings > General > Network > Wi‑Fi Connection > Advanced Wi‑Fi Settings > IP Address** (looks like `192.168.1.25`).
