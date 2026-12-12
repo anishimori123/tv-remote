@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Remote · Movie Night</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; background:#16181d; color:#eee; margin:0; display:flex; justify-content:center; gap:24px; flex-wrap:wrap; }
+  main { width: 340px; padding: 20px; }
+  #films { width: 560px; padding: 20px; }
+  #films h2 { font-size: 20px; margin: 0 0 8px; }
+  .tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  .tools input, .tools select { width:auto; font-size:14px; padding:6px; }
+  #pick { background:#5c3b1f; width:auto; padding:10px 16px; }
+  #list { max-height: 72vh; overflow-y: auto; padding-right: 6px; }
+  .film { background:#20232a; border:1px solid #333; border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .film.chosen { border-color:#e0a040; box-shadow:0 0 0 2px #e0a040; }
+  .film b { font-size:16px; } .film .meta { font-size:12px; color:#aaa; margin:3px 0 6px; }
+  .film .acts button { width:auto; font-size:13px; padding:6px 10px; margin-right:4px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .small { font-size: 13px; color:#aaa; }
+  .row { display:flex; gap:8px; margin:10px 0; justify-content:center; }
+  button { background:#2b2f38; color:#eee; border:1px solid #444; border-radius:10px; font-size:16px; padding:12px 0; width:100px; cursor:pointer; }
+  button:hover { background:#3a3f4b; }
+  button:active { background:#555; }
+  .wide { width: 316px; }
+  .red { background:#6b1f24; }
+  .app { background:#1f3b5c; }
+  .ok { width:100px; height:100px; border-radius:50%; font-weight:bold; }
+  input { font-size:16px; padding:8px; width:180px; border-radius:8px; border:1px solid #555; background:#222; color:#eee; }
+  #msg { min-height: 20px; margin: 10px 0; font-size: 14px; }
+  .err { color:#ff8080; } .good { color:#8f8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🍿 TV Remote · Movie Night</h1>
+  <div class="small">Version __VERSION__ · only works on your home Wi‑Fi</div>
+
+  <div class="row" style="margin-top:16px">
+    <input id="ip" placeholder="TV address, e.g. 192.168.1.25">
+    <button onclick="saveIp()" style="width:110px">Save</button>
+  </div>
+  <div id="msg" class="small"></div>
+
+  <div class="row">
+    <button class="red" onclick="cmd('power_off')">⏻ Off</button>
+    <button onclick="cmd('mute')">🔇 Mute</button>
+    <button onclick="cmd('button','HOME')">🏠 Home</button>
+  </div>
+  <div class="row"><button onclick="cmd('button','UP')">▲</button></div>
+  <div class="row">
+    <button onclick="cmd('button','LEFT')">◀</button>
+    <button class="ok" onclick="cmd('button','ENTER')">OK</button>
+    <button onclick="cmd('button','RIGHT')">▶</button>
+  </div>
+  <div class="row"><button onclick="cmd('button','DOWN')">▼</button></div>
+  <div class="row">
+    <button onclick="cmd('button','BACK')">↩ Back</button>
+    <button onclick="cmd('volume_down')">🔉 Vol −</button>
+    <button onclick="cmd('volume_up')">🔊 Vol +</button>
+  </div>
+  <div class="row">
+    <button onclick="cmd('button','REWIND')">⏪</button>
+    <button onclick="cmd('button','PLAY')">▶ / ⏸</button>
+    <button onclick="cmd('button','FASTFORWARD')">⏩</button>
+  </div>
+  <div class="row">
+    <button class="app" onclick="cmd('app','netflix')">Netflix</button>
+    <button class="app" onclick="cmd('app','youtube')">YouTube</button>
+    <button class="app" onclick="cmd('app','browser')">Browser</button>
+  </div>
+  <div class="row"><button class="app wide" onclick="cmd('movies')">🎬 Open my movies list on the TV</button></div>
+  <p class="small">Keyboard: arrow keys move, Enter = OK, Backspace = Back.</p>
+</main>
+<section id="films">
+  <h2>🎬 Your movies</h2>
+  <div class="tools">
+    <input id="q" placeholder="Search title, words…" oninput="draw()">
+    <select id="cat" onchange="draw()"><option value="">All categories</option></select>
+    <label class="small"><input type="checkbox" id="unseen" onchange="draw()" style="width:auto"> Not seen only</label>
+    <button id="pick" onclick="pick()">🎲 Pick tonight's film</button>
+  </div>
+  <div id="src" class="small"></div>
+  <div id="list" class="small">Loading your movies…</div>
+</section>
+<script>
+const TOKEN = "__TOKEN__";
+const msg = document.getElementById('msg');
+function show(text, cls) { msg.textContent = text; msg.className = 'small ' + (cls || ''); }
+async function post(url, body) {
+  const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json','X-Token':TOKEN}, body: JSON.stringify(body) });
+  return r.json();
+}
+async function cmd(c, arg) {
+  show('Sending… (first time: press Accept on the TV with the TV remote)');
+  try {
+    const r = await post('/api/cmd', { cmd:c, arg:arg });
+    r.ok ? show('Done ✓', 'good') : show('Problem: ' + r.error, 'err');
+  } catch (e) { show('The remote program is not running. Double-click start.bat again.', 'err'); }
+}
+async function saveIp() {
+  const r = await post('/api/ip', { ip: document.getElementById('ip').value });
+  r.ok ? show('Saved. Now press any button. Look at the TV and press Accept.', 'good') : show(r.error, 'err');
+}
+(async () => {
+  const r = await (await fetch('/api/status', { headers:{'X-Token':TOKEN} })).json();
+  document.getElementById('ip').value = r.ip;
+  if (!r.ip) show('Step 1: type your TV address and press Save.');
+  else if (!r.paired) show('Press any button, then press Accept on the TV.');
+})();
+let MOVIES = [];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shown() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const cat = document.getElementById('cat').value;
+  const unseen = document.getElementById('unseen').checked;
+  return MOVIES.filter(m => (!cat || m.category === cat) && (!unseen || !m.seen) &&
+    (!q || (m.title + ' ' + m.about + ' ' + m.year).toLowerCase().includes(q)));
+}
+function draw(chosenIndex) {
+  const list = shown();
+  document.getElementById('list').innerHTML = list.length ? list.map((m, i) => `
+    <div class="film" data-i="${MOVIES.indexOf(m)}">
+      <b>${m.seen ? '✅ ' : ''}${esc(m.title)}</b> <span class="small">(${esc(m.year)})</span>
+      <div class="meta">${esc(m.category)} · ${esc(m.age)}</div>
+      <div>${esc(m.about)}</div>
+      <div class="acts" style="margin-top:8px">
+        <button class="app" onclick="film('trailer', ${MOVIES.indexOf(m)})">▶ Trailer on TV</button>
+        <button class="app" onclick="film('netflix_film', ${MOVIES.indexOf(m)})">Netflix on TV</button>
+        <button onclick="film('type', ${MOVIES.indexOf(m)})">⌨ Type title on TV</button>
+      </div>
+    </div>`).join('') : 'No films match.';
+}
+function film(c, i) {
+  const m = MOVIES[i];
+  cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : m.title);
+}
+function pick() {
+  const list = shown();
+  if (!list.length) return show('No films to pick from. Clear the search first.', 'err');
+  const m = list[Math.floor(Math.random() * list.length)];
+  draw();
+  const card = document.querySelector(`.film[data-i="${MOVIES.indexOf(m)}"]`);
+  card.classList.add('chosen'); card.scrollIntoView({behavior:'smooth', block:'center'});
+  cmd('toast', `🍿 Tonight's film: ${m.title} (${m.year})`);
+}
+(async () => {
+  const r = await (await fetch('/api/movies', { headers:{'X-Token':TOKEN} })).json();
+  MOVIES = r.movies;
+  const sel = document.getElementById('cat');
+  [...new Set(MOVIES.map(m => m.category))].forEach(c => sel.add(new Option(c, c)));
+  document.getElementById('src').textContent = r.source === 'fresh' ? `${MOVIES.length} films, loaded from your website.`
+    : r.source === 'saved copy' ? `${MOVIES.length} films (saved copy: your website could not be reached).` : 'Could not load your movies list. Check the internet.';
+  draw();
+})();
+const keys = { ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT', Enter:'ENTER', Backspace:'BACK' };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (keys[e.key]) { e.preventDefault(); cmd('button', keys[e.key]); }
+});
+</script>
+</body>
+</html>
