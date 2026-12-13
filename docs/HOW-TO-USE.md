@@ -73,7 +73,7 @@ Keyboard shortcuts: arrow keys move, **Enter** = OK, **Backspace** = Back.
 2. Click **🎲 Pick tonight's film** for a random choice. Its name pops up on the TV.
 3. On a film, click:
    - **▶ Trailer on TV**: YouTube opens on the TV and searches for the trailer.
-   - **Netflix on TV**: Netflix opens on the TV.
+   - **Netflix on TV**: Netflix opens on the TV and jumps to the film. Choose your profile if Netflix asks. If the film isn't on Netflix, the message at the top says where it is.
    - **⌨ Type title on TV**: first open the **search box** in Netflix with the TV remote, then click this. The film name is typed for you.
 
 💲 Netflix needs a subscription. Most films on YouTube cost money to rent or buy.

@@ -3,11 +3,13 @@
 To add a new function: add one more `elif cmd == "...":` in run_command below,
 then add a button for it in app/web/remote.html.
 """
+import asyncio
 import urllib.parse
 
 from aiowebostv import WebOsClient
 
 import config
+import where
 from settings import MOVIES_URL
 
 APPS = {
@@ -89,8 +91,22 @@ async def run_command(cmd, arg):
         await client.launch_app_with_params(APPS["youtube"], {"contentTarget": f"https://www.youtube.com/tv#/search?q={query}"})
         await toast(client, f"🎬 Trailer: {arg}")
     elif cmd == "netflix_film":
+        title, _, year = str(arg).partition("|")
+        try:
+            netflix_id, places = await asyncio.to_thread(where.lookup, title, year)
+        except Exception:
+            netflix_id, places = None, None
+        if netflix_id:
+            # Netflix's own number for the film: the TV jumps straight to it
+            await client.launch_app_with_content_id(
+                APPS["netflix"], f"m=https://www.netflix.com/title/{netflix_id}&source_type=4")
+            return f"Opening {title} on Netflix. Choose your profile if Netflix asks."
         await client.launch_app(APPS["netflix"])
-        await toast(client, f"🎬 Tonight: {arg}. Open Search, then press 'Type title on TV'")
+        if places is None:
+            return f"Opened Netflix. Couldn't check where {title} is, so search for it with 'Type title on TV'."
+        where_text = ", ".join(places[:4]) if places else "nowhere we know of"
+        await toast(client, f"{title} is not on Netflix now")
+        return f"{title} is not on Netflix in the US right now. It's on: {where_text}."
     elif cmd == "type":
         await client.request("com.webos.service.ime/insertText", {"text": str(arg), "replace": 0})
     elif cmd == "toast":
@@ -98,3 +114,4 @@ async def run_command(cmd, arg):
     # --- add new functions above this line ---
     else:
         raise RuntimeError(f"Unknown command: {cmd}")
+    return None

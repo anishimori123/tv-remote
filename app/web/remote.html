@@ -113,7 +113,7 @@ async function cmd(c, arg) {
   show('Sending… (first time: press Accept on the TV with the TV remote)');
   try {
     const r = await post('/api/cmd', { cmd:c, arg:arg });
-    r.ok ? show('Done ✓', 'good') : show('Problem: ' + r.error, 'err');
+    r.ok ? show(r.message || 'Done ✓', 'good') : show('Problem: ' + r.error, 'err');
   } catch (e) { show('The remote program is not running. Double-click start.bat again.', 'err'); }
 }
 async function findTv() {
@@ -159,7 +159,7 @@ function draw(chosenIndex) {
 }
 function film(c, i) {
   const m = MOVIES[i];
-  cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : m.title);
+  cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : c === 'netflix_film' ? `${m.title}|${m.year}` : m.title);
 }
 function pick() {
   const list = shown();

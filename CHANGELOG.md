@@ -2,6 +2,12 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.7.0 (2026-12-13, 00:55). About 20 minutes
+
+- **Netflix on TV** now jumps straight to the film. It looks up Netflix's number for the film on JustWatch (free). If the film is not on Netflix in the US, the remote says where it is instead.
+- Why: Atsu tested Night at the Museum: Netflix opened but didn't go to the film.
+- Tested here with a pretend JustWatch answer. JustWatch can't be reached from Claude's computer, so the real test is on your TV.
+
 ## 0.6.0 (2026-12-13, 00:50). About 10 minutes
 
 - New **🖱️ TV pointer** touchpad under the remote: hold the mouse button and drag to move the TV pointer, click to click, mouse wheel to scroll.

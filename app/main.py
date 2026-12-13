@@ -148,8 +148,8 @@ async def api_cmd(request):
     data = await request.json()
     async with lock:
         try:
-            await tv.run_command(data.get("cmd"), data.get("arg"))
-            return web.json_response({"ok": True})
+            message = await tv.run_command(data.get("cmd"), data.get("arg"))
+            return web.json_response({"ok": True, "message": message})
         except Exception as err:  # show a simple message on the page
             await tv.forget()
             return web.json_response({"ok": False, "error": str(err) or type(err).__name__})
