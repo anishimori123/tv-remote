@@ -53,12 +53,19 @@ Only if that button finds nothing, see "Find the TV address by hand" in Part C.
 ### Remote buttons
 | Button | What it does |
 |---|---|
+| ⏻ On | Turns the TV on (needs the setting below, once) |
 | ⏻ Off | Turns the TV off |
 | 🔇 Mute, 🔉 🔊 | Sound |
 | ▲ ▼ ◀ ▶, OK, ↩ Back, 🏠 Home | Same as the TV remote |
 | ⏪ ▶/⏸ ⏩ | Rewind, play/pause, fast forward |
 | Netflix, YouTube, Disney+ | Opens that app on the TV |
 | 🎬 Open my movies list on the TV | Opens your movies page in the TV's web browser |
+
+### Let the remote turn the TV on (once)
+1. On the TV remote, press ⚙️ **Settings** > **All Settings** > **General** > **Devices** > **External Devices**.
+2. Open **TV On With Mobile** and switch on **Turn on via Wi‑Fi**. (Names can differ a little: look for "TV On With Mobile" or "Mobile TV On".)
+3. With the TV on, press any button on the remote page once, so it learns the TV's network ID.
+4. ✅ Test: **⏻ Off**, wait 10 seconds, then **⏻ On**.
 
 ### TV pointer (touchpad)
 Under the remote buttons there is a box with a gold dashed border:

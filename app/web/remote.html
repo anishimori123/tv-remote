@@ -27,7 +27,7 @@
   button:hover { background:#3a3f4b; }
   button:active { background:#555; }
   .wide { width: 316px; }
-  .red { background:#6b1f24; }
+  .red { background:#6b1f24; } .green { background:#1f5c34; }
   .app { background:#1f3b5c; }
   .ok { width:100px; height:100px; border-radius:50%; font-weight:bold; }
   input { font-size:16px; padding:8px; width:180px; border-radius:8px; border:1px solid #555; background:#222; color:#eee; }
@@ -59,10 +59,11 @@
   <div id="msg" class="small"></div>
 
   <div class="row">
+    <button class="green" onclick="cmd('power_on')">⏻ On</button>
     <button class="red" onclick="cmd('power_off')">⏻ Off</button>
     <button onclick="cmd('mute')">🔇 Mute</button>
-    <button onclick="cmd('button','HOME')">🏠 Home</button>
   </div>
+  <div class="row"><button onclick="cmd('button','HOME')">🏠 Home</button></div>
   <div class="row"><button onclick="cmd('button','UP')">▲</button></div>
   <div class="row">
     <button onclick="cmd('button','LEFT')">◀</button>

@@ -2,6 +2,12 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.9.0 (2026-12-13, 02:55). About 10 minutes
+
+- New **⏻ On** button: turns the TV on with Wake-on-LAN. The remote learns the TV's network ID when it connects.
+- Needs the TV setting "Turn on via Wi‑Fi" (see the guide).
+- Why: Atsu asked for a power-on button.
+
 ## 0.8.0 (2026-12-13, 01:10). About 15 minutes
 
 - **▶ Watch on TV** replaces "Netflix on TV": opens the film on Netflix, **Disney+** or another app on your TV that has it included. Otherwise it says where to rent it.

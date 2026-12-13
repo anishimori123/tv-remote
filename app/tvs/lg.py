@@ -31,8 +31,15 @@ async def get_client():
         raise RuntimeError("No TV address yet. Type it in the box at the top.")
     client = WebOsClient(cfg["ip"], client_key=cfg.get("client_key"), connect_timeout=30)
     await client.connect()
+    changed = False
     if client.client_key and client.client_key != cfg.get("client_key"):
         cfg["client_key"] = client.client_key
+        changed = True
+    macs = sorted(set(client.mac_addresses.values()))  # the TV's network ID, to wake it up later
+    if macs and macs != cfg.get("macs"):
+        cfg["macs"] = macs
+        changed = True
+    if changed:
         config.save(cfg)
     _client = client
     return client
@@ -92,8 +99,23 @@ async def watch_film(client, title, year):
     return f"{title} isn't included in a service on your TV right now. It's on: " + ", ".join(o["label"] for o in offers[:4]) + "."
 
 
+async def power_on():
+    """Turn the TV on with Wake-on-LAN. Needs "Turn on via Wi-Fi" in the TV settings."""
+    cfg = config.load()
+    macs = cfg.get("macs") or []
+    if not macs:
+        raise RuntimeError("The remote doesn't know your TV's ID yet. Turn the TV on with its own remote once, "
+                           "press any button here, then try again.")
+    await forget()
+    waker = WebOsClient(cfg.get("ip") or "0.0.0.0")
+    await waker.turn_on(mac_addresses=macs)
+    return "Wake-up sent. The TV should turn on in a few seconds."
+
+
 async def run_command(cmd, arg):
     """Every button on the remote ends up here."""
+    if cmd == "power_on":
+        return await power_on()  # the TV is off, so don't try to connect first
     client = await get_client()
     # --- basic remote buttons ---
     if cmd == "button":
