@@ -1,4 +1,4 @@
-# TV Remote · Movie Night (version 0.7.0)
+# TV Remote · Movie Night (version 0.8.0)
 
 Control your smart TV from your Windows laptop over home Wi‑Fi, and pick films from your movies list.
 Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the remote opens only on your laptop.
@@ -18,7 +18,7 @@ Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the rem
 | `app/web/remote.html` | The remote page you see (laptop and phone). **New buttons go here** |
 | `app/web/pin.html` | The page where a new phone types the PIN |
 | `app/movies.py` | Reads your movies list website |
-| `app/where.py` | Asks JustWatch where a film is streaming (to open it on Netflix) |
+| `app/where.py` | Asks JustWatch where a film is streaming (to open it on Netflix, Disney+...) |
 | `app/discover.py` | Finds your LG TV on the Wi‑Fi by itself |
 | `app/settings.py` | Settings (version, port, movies list address) |
 | `data/` | Your private files: TV address, pairing key, saved movies list. Never uploaded |
@@ -37,7 +37,8 @@ Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the rem
 
 - **🎲 Pick tonight's film**: random film, its name shows on the TV.
 - **▶ Trailer on TV**: opens YouTube on the TV with a trailer search.
-- **Netflix on TV**: jumps straight to the film in Netflix. If it isn't on Netflix, it tells you where it is (for example Disney Plus, or rent on Apple TV).
+- **▶ Watch on TV**: opens the film in Netflix, Disney+ or another app on your TV that has it. If none has it, it tells you where to rent it.
+- **🧒 Kids**: show only films for age 10 and under.
 - **⌨ Type title on TV**: open a search box on the TV first, then press this. The title is typed for you.
 
 ## Adding a new function

@@ -57,6 +57,41 @@ async def toast(client, message):
         pass  # nice to have, not needed
 
 
+async def find_tv_app(client, name):
+    """Finds a TV app by part of its name, for example "Disney" finds Disney+."""
+    def clean(t):
+        return t.lower().replace("+", "").replace(" plus", "").strip()
+    wanted = clean(name)
+    for app in (await client.get_apps()) or []:
+        title = clean(app.get("title", ""))
+        if len(title) >= 3 and (wanted in title or title in wanted):
+            return app.get("id")
+    return None
+
+
+async def watch_film(client, title, year):
+    """Watch on TV: find where the film is, then open it in the first service on the TV that has it."""
+    try:
+        offers = await asyncio.to_thread(where.lookup, title, year)
+    except Exception:
+        return f"Couldn't check where {title} is (internet?). Open the app and use 'Type title on TV'."
+    if not offers:
+        return f"{title} isn't streaming anywhere we know of in the US right now."
+    for offer in [o for o in offers if o["included"]]:
+        nid = where.netflix_id(offer["url"])
+        if nid:
+            await client.launch_app_with_content_id(APPS["netflix"], f"m=https://www.netflix.com/title/{nid}&source_type=4")
+            return f"Opening {title} on Netflix. Choose your profile if Netflix asks."
+        app_id = await find_tv_app(client, offer["service"])
+        if not app_id:
+            continue
+        # Most TV apps accept the film's web address and open that film
+        await client.launch_app_with_params(app_id, {"contentTarget": offer["url"]})
+        await toast(client, f"🎬 {title} on {offer['service']}")
+        return f"Opening {title} on {offer['service']}. If it only shows the app's home, use 'Type title on TV' in its search."
+    return f"{title} isn't included in a service on your TV right now. It's on: " + ", ".join(o["label"] for o in offers[:4]) + "."
+
+
 async def run_command(cmd, arg):
     """Every button on the remote ends up here."""
     client = await get_client()
@@ -83,6 +118,11 @@ async def run_command(cmd, arg):
     # --- apps ---
     elif cmd == "app":
         await client.launch_app(APPS[arg])
+    elif cmd == "app_by_name":
+        app_id = await find_tv_app(client, arg)
+        if not app_id:
+            raise RuntimeError(f"{arg} isn't installed on your TV. Install it from the LG Content Store.")
+        await client.launch_app(app_id)
     elif cmd == "movies":
         await client.launch_app_with_params(APPS["browser"], {"target": MOVIES_URL})
     # --- movie night ---
@@ -90,23 +130,9 @@ async def run_command(cmd, arg):
         query = urllib.parse.quote_plus(f"{arg} official trailer")
         await client.launch_app_with_params(APPS["youtube"], {"contentTarget": f"https://www.youtube.com/tv#/search?q={query}"})
         await toast(client, f"🎬 Trailer: {arg}")
-    elif cmd == "netflix_film":
+    elif cmd == "watch":
         title, _, year = str(arg).partition("|")
-        try:
-            netflix_id, places = await asyncio.to_thread(where.lookup, title, year)
-        except Exception:
-            netflix_id, places = None, None
-        if netflix_id:
-            # Netflix's own number for the film: the TV jumps straight to it
-            await client.launch_app_with_content_id(
-                APPS["netflix"], f"m=https://www.netflix.com/title/{netflix_id}&source_type=4")
-            return f"Opening {title} on Netflix. Choose your profile if Netflix asks."
-        await client.launch_app(APPS["netflix"])
-        if places is None:
-            return f"Opened Netflix. Couldn't check where {title} is, so search for it with 'Type title on TV'."
-        where_text = ", ".join(places[:4]) if places else "nowhere we know of"
-        await toast(client, f"{title} is not on Netflix now")
-        return f"{title} is not on Netflix in the US right now. It's on: {where_text}."
+        return await watch_film(client, title, year)
     elif cmd == "type":
         await client.request("com.webos.service.ime/insertText", {"text": str(arg), "replace": 0})
     elif cmd == "toast":

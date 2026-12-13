@@ -32,6 +32,8 @@ def parse_movies(page):
             "about": _text(cells[4]),
             "age": _text(cells[5]).replace("[parents' guide]", "").strip(),
         })
+        age = re.search(r"age (\d+)\+", movies[-1]["age"])
+        movies[-1]["minAge"] = int(age.group(1)) if age else None
     return movies
 
 

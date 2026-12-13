@@ -2,6 +2,13 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.8.0 (2026-12-13, 01:10). About 15 minutes
+
+- **▶ Watch on TV** replaces "Netflix on TV": opens the film on Netflix, **Disney+** or another app on your TV that has it included. Otherwise it says where to rent it.
+- **Disney+** button (replaces "Browser"). **🧒 Kids (age 10 and under)** filter.
+- Why: Atsu found Night at the Museum is on Disney+, and wants kid-friendly films easy to find.
+- Disney+ jumping straight to the film is a best try. Tested here with a pretend TV and JustWatch answer.
+
 ## 0.7.0 (2026-12-13, 00:55). About 20 minutes
 
 - **Netflix on TV** now jumps straight to the film. It looks up Netflix's number for the film on JustWatch (free). If the film is not on Netflix in the US, the remote says where it is instead.

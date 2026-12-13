@@ -25,7 +25,10 @@ KINDS = {"FLATRATE": "with subscription", "FREE": "free", "ADS": "free with ads"
 
 
 def lookup(title, year=None):
-    """Answer: (netflix_id or None, list of 'Service (kind)' strings)."""
+    """Every place the film can be watched in the US, best first.
+
+    Each place is a dict: service, kind, url, included (True for subscription or free).
+    """
     film_filter = {"searchQuery": title, "objectTypes": ["MOVIE"], "includeTitlesWithoutUrl": True}
     if year and str(year).isdigit():
         film_filter["releaseYear"] = {"min": int(year), "max": int(year)}
@@ -41,16 +44,18 @@ def lookup(title, year=None):
         data = json.loads(r.read().decode())
     edges = (data.get("data") or {}).get("popularTitles", {}).get("edges", [])
     if not edges:
-        return None, []
-    offers = edges[0]["node"].get("offers") or []
-    netflix_id, places = None, []
-    for o in offers:
-        pkg = o.get("package") or {}
-        url = o.get("standardWebURL") or ""
-        m = re.search(r"netflix\.com/(?:[a-z-]+/)?title/(\d+)", url)
-        if m and not netflix_id:
-            netflix_id = m.group(1)
-        label = f"{pkg.get('clearName', '?')} ({KINDS.get(o.get('monetizationType'), 'other')})"
-        if label not in places:
-            places.append(label)
-    return netflix_id, places
+        return []
+    out = []
+    for o in edges[0]["node"].get("offers") or []:
+        kind = KINDS.get(o.get("monetizationType"), "other")
+        offer = {"service": (o.get("package") or {}).get("clearName", "?"), "kind": kind,
+                 "url": o.get("standardWebURL") or "", "included": kind == "with subscription" or kind.startswith("free")}
+        offer["label"] = f"{offer['service']} ({kind})"
+        if all(x["label"] != offer["label"] for x in out):
+            out.append(offer)
+    return sorted(out, key=lambda x: 0 if x["included"] else 1)
+
+
+def netflix_id(url):
+    m = re.search(r"netflix\.com/(?:[a-z-]+/)?title/(\d+)", url)
+    return m.group(1) if m else None

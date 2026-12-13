@@ -83,7 +83,7 @@
   <div class="row">
     <button class="app" onclick="cmd('app','netflix')">Netflix</button>
     <button class="app" onclick="cmd('app','youtube')">YouTube</button>
-    <button class="app" onclick="cmd('app','browser')">Browser</button>
+    <button class="app" onclick="cmd('app_by_name','Disney')">Disney+</button>
   </div>
   <h2 style="font-size:17px;margin:18px 0 6px">🖱️ TV pointer</h2>
   <div id="pad">Hold the mouse button and drag to move the TV pointer<br>Click to click · mouse wheel to scroll<br>(on a phone: drag, tap, two fingers to scroll)</div>
@@ -96,6 +96,7 @@
     <input id="q" placeholder="Search title, words…" oninput="draw()">
     <select id="cat" onchange="draw()"><option value="">All categories</option></select>
     <label class="small"><input type="checkbox" id="unseen" onchange="draw()" style="width:auto"> Not seen only</label>
+    <label class="small"><input type="checkbox" id="kids" onchange="draw()" style="width:auto"> 🧒 Kids (age 10 and under)</label>
     <button id="pick" onclick="pick()">🎲 Pick tonight's film</button>
   </div>
   <div id="src" class="small"></div>
@@ -140,7 +141,8 @@ function shown() {
   const q = document.getElementById('q').value.toLowerCase();
   const cat = document.getElementById('cat').value;
   const unseen = document.getElementById('unseen').checked;
-  return MOVIES.filter(m => (!cat || m.category === cat) && (!unseen || !m.seen) &&
+  const kids = document.getElementById('kids').checked;
+  return MOVIES.filter(m => (!cat || m.category === cat) && (!unseen || !m.seen) && (!kids || (m.minAge != null && m.minAge <= 10)) &&
     (!q || (m.title + ' ' + m.about + ' ' + m.year).toLowerCase().includes(q)));
 }
 function draw(chosenIndex) {
@@ -151,15 +153,15 @@ function draw(chosenIndex) {
       <div class="meta">${esc(m.category)} · ${esc(m.age)}</div>
       <div>${esc(m.about)}</div>
       <div class="acts" style="margin-top:8px">
-        <button class="app" onclick="film('trailer', ${MOVIES.indexOf(m)})">▶ Trailer on TV</button>
-        <button class="app" onclick="film('netflix_film', ${MOVIES.indexOf(m)})">Netflix on TV</button>
+        <button onclick="film('trailer', ${MOVIES.indexOf(m)})">🎞 Trailer</button>
+        <button class="app" onclick="film('watch', ${MOVIES.indexOf(m)})">▶ Watch on TV</button>
         <button onclick="film('type', ${MOVIES.indexOf(m)})">⌨ Type title on TV</button>
       </div>
     </div>`).join('') : 'No films match.';
 }
 function film(c, i) {
   const m = MOVIES[i];
-  cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : c === 'netflix_film' ? `${m.title}|${m.year}` : m.title);
+  cmd(c, c === 'trailer' ? `${m.title} ${m.year}` : c === 'watch' ? `${m.title}|${m.year}` : m.title);
 }
 function pick() {
   const list = shown();

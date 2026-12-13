@@ -57,7 +57,7 @@ Only if that button finds nothing, see "Find the TV address by hand" in Part C.
 | 🔇 Mute, 🔉 🔊 | Sound |
 | ▲ ▼ ◀ ▶, OK, ↩ Back, 🏠 Home | Same as the TV remote |
 | ⏪ ▶/⏸ ⏩ | Rewind, play/pause, fast forward |
-| Netflix, YouTube, Browser | Opens that app on the TV |
+| Netflix, YouTube, Disney+ | Opens that app on the TV |
 | 🎬 Open my movies list on the TV | Opens your movies page in the TV's web browser |
 
 ### TV pointer (touchpad)
@@ -69,14 +69,14 @@ Under the remote buttons there is a box with a gold dashed border:
 Keyboard shortcuts: arrow keys move, **Enter** = OK, **Backspace** = Back.
 
 ### Movie night (right side of the page)
-1. Type in **Search**, choose a **category**, or tick **Not seen only**.
+1. Type in **Search**, choose a **category**, tick **Not seen only**, or tick **🧒 Kids** (films for age 10 and under).
 2. Click **🎲 Pick tonight's film** for a random choice. Its name pops up on the TV.
 3. On a film, click:
-   - **▶ Trailer on TV**: YouTube opens on the TV and searches for the trailer.
-   - **Netflix on TV**: Netflix opens on the TV and jumps to the film. Choose your profile if Netflix asks. If the film isn't on Netflix, the message at the top says where it is.
+   - **🎞 Trailer**: YouTube opens on the TV and searches for the trailer.
+   - **▶ Watch on TV**: opens the film on Netflix, Disney+ or another app on your TV that has it. Choose your profile if asked. If no app has it, the message at the top says where to rent it.
    - **⌨ Type title on TV**: first open the **search box** in Netflix with the TV remote, then click this. The film name is typed for you.
 
-💲 Netflix needs a subscription. Most films on YouTube cost money to rent or buy.
+💲 Netflix and Disney+ need subscriptions. Most films on YouTube cost money to rent or buy.
 
 ---
 
