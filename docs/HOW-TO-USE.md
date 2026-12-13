@@ -24,14 +24,10 @@ If you already have the folder **Documents\tv-remote**, skip to A3.
 3. Open your **Downloads** folder, right-click the ZIP, and click **Extract All…**.
 4. Move the extracted folder into **Documents** and name it `tv-remote`.
 
-### A3. Find your TV's address
-The address (called an IP address) is your TV's house number on your Wi‑Fi.
+### A3. Your TV's address (now automatic)
+You don't need to look for it any more. In step A4 you press **🔍 Find my TV automatically**.
 
-1. Turn on the TV.
-2. On the TV remote, press ⚙️ **Settings**, then choose **All Settings**.
-3. Go to **General** > **Network** > **Wi‑Fi Connection**.
-4. Choose **Advanced Wi‑Fi Settings**.
-5. Write down the **IP Address**. It looks like `192.168.1.25`.
+Only if that button finds nothing, see "Find the TV address by hand" in Part C.
 
 ### A4. Connect the laptop to the TV
 1. Make sure the laptop and TV are on the **same home Wi‑Fi**.
@@ -40,7 +36,7 @@ The address (called an IP address) is your TV's house number on your Wi‑Fi.
    - If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. (This appears because the file is new to your PC.)
 4. A black window opens. The first time it says "setting up" for about 1 minute. **Keep this window open** while you use the remote.
 5. Your browser opens the remote page.
-6. Type the TV address in the box at the top and click **Save**.
+6. Make sure the TV is **on**. Click **🔍 Find my TV automatically**. After about 3 seconds the TV address appears in the box.
 7. Click **🔊 Vol +**.
 8. **Look at the TV.** A pop-up asks to allow this device. Press **Accept** with the TV remote.
 9. ✅ Success: the TV volume goes up. You will not see the pop-up again.
@@ -83,12 +79,22 @@ Keyboard shortcuts: arrow keys move, **Enter** = OK, **Backspace** = Back.
 | What you see | What to do |
 |---|---|
 | "Python was not found" | Do step A1 again, then restart the laptop |
-| "No TV address yet" | Type the TV address and click **Save** (step A3) |
-| "Failed to connect" or "Timed out" | Check the TV is on and on the same Wi‑Fi. The TV address can change after a router restart: check it again (A3) |
+| "No TV address yet" | Click **🔍 Find my TV automatically** |
+| "No LG TV found" | Turn the TV on, check the laptop and TV use the same Wi‑Fi, and try again. Still nothing? Find the address by hand (below) |
+| "Failed to connect" or "Timed out" | Check the TV is on and on the same Wi‑Fi. The TV address can change after a router restart: click **🔍 Find my TV** again |
 | No pop-up on the TV | Click a button again and look at the TV within 30 seconds |
 | You pressed **Decline** by mistake | Open the `data` folder, delete `tv_config.json`, and start from A4 step 6 |
 | "The remote program is not running" | The black window was closed. Double-click **start.bat** again |
 | Trailer button only opens YouTube | Search on the TV yourself, and tell Claude so it can be improved |
+
+### Find the TV address by hand (only if the automatic button fails)
+LG changes menu names between TV models, so try these in order:
+1. On the TV remote press ⚙️ **Settings**, then **All Settings** (the last item, at the bottom of the list).
+2. Open **General**, then **Network** (on some TVs **Network** is its own item at the top level).
+3. Open **Wi‑Fi Connection**. Choose your Wi‑Fi name (the one with a ✓), or **Advanced Wi‑Fi Settings**.
+4. Look for **IP Address**: four numbers with dots, like `192.168.1.25`.
+
+Other ways: your router's app or web page lists connected devices (look for "LG" or "webOS TV"). Or ask Claude to find it from the laptop.
 
 ---
 

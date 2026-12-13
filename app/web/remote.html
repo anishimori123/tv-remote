@@ -54,6 +54,7 @@
     <input id="ip" placeholder="TV address, e.g. 192.168.1.25">
     <button onclick="saveIp()" style="width:110px">Save</button>
   </div>
+  <div class="row"><button class="app wide" onclick="findTv()">🔍 Find my TV automatically</button></div>
   <div id="msg" class="small"></div>
 
   <div class="row">
@@ -112,6 +113,14 @@ async function cmd(c, arg) {
     r.ok ? show('Done ✓', 'good') : show('Problem: ' + r.error, 'err');
   } catch (e) { show('The remote program is not running. Double-click start.bat again.', 'err'); }
 }
+async function findTv() {
+  show('Looking for your LG TV on the Wi‑Fi… (about 3 seconds)');
+  const r = await (await fetch('/api/find', { headers:{'X-Token':TOKEN} })).json();
+  if (!r.tvs.length) return show('No LG TV found. Is the TV on, and on the same Wi‑Fi as this laptop?', 'err');
+  document.getElementById('ip').value = r.tvs[0];
+  await saveIp();
+  if (r.tvs.length > 1) show(`Found ${r.tvs.length} TVs. Using ${r.tvs[0]}. Press Vol + and see which TV asks.`, 'good');
+}
 async function saveIp() {
   const r = await post('/api/ip', { ip: document.getElementById('ip').value });
   r.ok ? show('Saved. Now press any button. Look at the TV and press Accept.', 'good') : show(r.error, 'err');
@@ -119,7 +128,7 @@ async function saveIp() {
 (async () => {
   const r = await (await fetch('/api/status', { headers:{'X-Token':TOKEN} })).json();
   document.getElementById('ip').value = r.ip;
-  if (!r.ip) show('Step 1: type your TV address and press Save.');
+  if (!r.ip) show('Step 1: press 🔍 Find my TV (or type the TV address and press Save).');
   else if (!r.paired) show('Press any button, then press Accept on the TV.');
 })();
 let MOVIES = [];

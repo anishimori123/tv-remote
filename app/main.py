@@ -13,6 +13,7 @@ import webbrowser
 from aiohttp import web
 
 import config
+import discover
 import movies
 from settings import DATA, PORT, ROOT, VERSION
 from tvs import lg as tv          # the TV brand in use
@@ -130,6 +131,12 @@ async def api_set_ip(request):
     return web.json_response({"ok": True})
 
 
+async def api_find(request):
+    check_request(request)
+    tvs = await asyncio.to_thread(discover.find_tvs)
+    return web.json_response({"tvs": tvs})
+
+
 async def api_movies(request):
     check_request(request)
     films, source = await asyncio.to_thread(movies.load_movies)
@@ -158,6 +165,7 @@ def main():
         web.get("/api/status", api_status),
         web.post("/api/ip", api_set_ip),
         web.get("/api/movies", api_movies),
+        web.get("/api/find", api_find),
         web.post("/api/cmd", api_cmd),
     ])
     url = f"http://127.0.0.1:{PORT}/"

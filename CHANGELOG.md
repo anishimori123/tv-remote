@@ -2,6 +2,13 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.5.0 (2026-12-13, 00:35). About 15 minutes
+
+- New **🔍 Find my TV automatically** button: no need to look up the TV address in the TV menus.
+- Guide: clearer steps to find the address by hand if the button fails.
+- Why: Atsu couldn't find the IP address in the TV menus.
+- Tested here with a pretend LG TV answer. Not tested with the real TV yet.
+
 ## 0.4.0 (2026-12-12, 21:35). About 20 minutes
 
 - Phone remote: `start-with-phone.bat` lets an Android phone on the same home Wi‑Fi open the remote in Chrome. A phone types a one-time PIN from the laptop once.

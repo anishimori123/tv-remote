@@ -1,4 +1,4 @@
-# TV Remote · Movie Night (version 0.4.0)
+# TV Remote · Movie Night (version 0.5.0)
 
 Control your smart TV from your Windows laptop over home Wi‑Fi, and pick films from your movies list.
 Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the remote opens only on your laptop.
@@ -18,6 +18,7 @@ Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the rem
 | `app/web/remote.html` | The remote page you see (laptop and phone). **New buttons go here** |
 | `app/web/pin.html` | The page where a new phone types the PIN |
 | `app/movies.py` | Reads your movies list website |
+| `app/discover.py` | Finds your LG TV on the Wi‑Fi by itself |
 | `app/settings.py` | Settings (version, port, movies list address) |
 | `data/` | Your private files: TV address, pairing key, saved movies list. Never uploaded |
 | `docs/` | The how-to-use guide and screenshots |
@@ -26,9 +27,9 @@ Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the rem
 ## Quick start (full steps in [How to use](docs/HOW-TO-USE.md))
 
 1. Install **Python 3.13** from the Microsoft Store (free). Success: `python --version` in Command Prompt shows `Python 3.13...`.
-2. Find your TV address: TV **Settings > All Settings > General > Network > Wi‑Fi Connection > Advanced Wi‑Fi Settings > IP Address** (looks like `192.168.1.25`).
+2. Turn on the TV (same Wi‑Fi as the laptop).
 3. Double-click `start.bat`. The first time it sets up for about 1 minute. Keep the black window open.
-4. In the remote page: type the TV address, click **Save**, click **Vol +**.
+4. In the remote page: click **🔍 Find my TV automatically**, then click **Vol +**.
 5. Press **Accept** on the TV with the TV remote. Success: the volume goes up.
 
 ## Movie night buttons
