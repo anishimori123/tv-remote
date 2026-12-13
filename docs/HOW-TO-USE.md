@@ -60,6 +60,12 @@ Only if that button finds nothing, see "Find the TV address by hand" in Part C.
 | Netflix, YouTube, Browser | Opens that app on the TV |
 | 🎬 Open my movies list on the TV | Opens your movies page in the TV's web browser |
 
+### TV pointer (touchpad)
+Under the remote buttons there is a box with a gold dashed border:
+- **Hold the mouse button and drag** inside it to move the pointer on the TV.
+- **Click** inside it to click on the TV (for example, to choose a Netflix profile).
+- **Mouse wheel** inside it scrolls.
+
 Keyboard shortcuts: arrow keys move, **Enter** = OK, **Backspace** = Back.
 
 ### Movie night (right side of the page)

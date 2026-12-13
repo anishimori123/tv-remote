@@ -69,6 +69,15 @@ async def run_command(cmd, arg):
         await client.set_mute(not client.tv_state.muted)
     elif cmd == "power_off":
         await client.power_off()
+    # --- pointer (touchpad) ---
+    elif cmd == "move":
+        dx, dy = (int(v) for v in str(arg).split(","))
+        await client.move(dx, dy)
+    elif cmd == "scroll":
+        dx, dy = (int(v) for v in str(arg).split(","))
+        await client.scroll(dx, dy)
+    elif cmd == "click":
+        await client.click()
     # --- apps ---
     elif cmd == "app":
         await client.launch_app(APPS[arg])

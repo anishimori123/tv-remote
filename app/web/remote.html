@@ -33,6 +33,7 @@
   input { font-size:16px; padding:8px; width:180px; border-radius:8px; border:1px solid #555; background:#222; color:#eee; }
   #msg { min-height: 20px; margin: 10px 0; font-size: 14px; }
   .err { color:#ff8080; } .good { color:#8f8; }
+  #pad { height: 200px; background:#20232a; border:2px dashed #e0a040; border-radius:14px; display:flex; align-items:center; justify-content:center; text-align:center; color:#aaa; font-size:13px; touch-action:none; user-select:none; cursor:crosshair; }
   /* Phones: everything fits the screen width, big buttons for thumbs */
   @media (max-width: 640px) {
     body { gap: 0; }
@@ -84,6 +85,8 @@
     <button class="app" onclick="cmd('app','youtube')">YouTube</button>
     <button class="app" onclick="cmd('app','browser')">Browser</button>
   </div>
+  <h2 style="font-size:17px;margin:18px 0 6px">🖱️ TV pointer</h2>
+  <div id="pad">Hold the mouse button and drag to move the TV pointer<br>Click to click · mouse wheel to scroll<br>(on a phone: drag, tap, two fingers to scroll)</div>
   <div class="row"><button class="app wide" onclick="cmd('movies')">🎬 Open my movies list on the TV</button></div>
   <p class="small">Keyboard: arrow keys move, Enter = OK, Backspace = Back.</p>
 </main>
@@ -176,6 +179,39 @@ function pick() {
     : r.source === 'saved copy' ? `${MOVIES.length} films (saved copy: your website could not be reached).` : 'Could not load your movies list. Check the internet.';
   draw();
 })();
+// ---- TV pointer touchpad (mouse and touch) ----
+(() => {
+  const pad = document.getElementById('pad');
+  let last = null, moved = 0, fingers = 0, acc = {x:0, y:0}, busy = false, down = false, startTime = 0;
+  const SPEED = 2;
+  async function flush() {
+    if (busy) return; busy = true;
+    while (Math.round(acc.x) || Math.round(acc.y)) {
+      const dx = Math.round(acc.x), dy = Math.round(acc.y); acc = {x:0, y:0};
+      try { await post('/api/cmd', fingers >= 2 ? {cmd:'scroll', arg:`0,${dy}`} : {cmd:'move', arg:`${dx},${dy}`}); } catch (e) {}
+    }
+    busy = false;
+  }
+  function start(x, y, f) { down = true; last = {x, y}; moved = 0; fingers = f; startTime = Date.now(); }
+  function move(x, y, f) {
+    if (!down) return;
+    fingers = Math.max(fingers, f);
+    const dx = x - last.x, dy = y - last.y; last = {x, y}; moved += Math.abs(dx) + Math.abs(dy);
+    acc.x += dx * SPEED; acc.y += dy * (fingers >= 2 ? 1 : SPEED); flush();
+  }
+  function end() {
+    if (down && moved < 10 && fingers === 1 && Date.now() - startTime < 400) post('/api/cmd', {cmd:'click'});
+    down = false; fingers = 0;
+  }
+  pad.addEventListener('mousedown', e => start(e.clientX, e.clientY, 1));
+  window.addEventListener('mousemove', e => move(e.clientX, e.clientY, 1));
+  window.addEventListener('mouseup', end);
+  pad.addEventListener('wheel', e => { e.preventDefault(); post('/api/cmd', {cmd:'scroll', arg:`0,${Math.round(-e.deltaY / 10)}`}); }, {passive:false});
+  pad.addEventListener('touchstart', e => { e.preventDefault(); start(e.touches[0].clientX, e.touches[0].clientY, e.touches.length); }, {passive:false});
+  pad.addEventListener('touchmove', e => { e.preventDefault(); move(e.touches[0].clientX, e.touches[0].clientY, e.touches.length); }, {passive:false});
+  pad.addEventListener('touchend', e => { e.preventDefault(); if (!e.touches.length) end(); }, {passive:false});
+})();
+
 const keys = { ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT', Enter:'ENTER', Backspace:'BACK' };
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;

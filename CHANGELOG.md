@@ -2,6 +2,12 @@
 
 Format: version (date, time UTC). Time spent. What changed. Why.
 
+## 0.6.0 (2026-12-13, 00:50). About 10 minutes
+
+- New **🖱️ TV pointer** touchpad under the remote: hold the mouse button and drag to move the TV pointer, click to click, mouse wheel to scroll.
+- Why: Atsu wants to move the pointer on the TV, for example to choose a Netflix profile.
+- Tested here with pretend mouse drags. Not tested on the real TV yet.
+
 ## 0.5.0 (2026-12-13, 00:35). About 15 minutes
 
 - New **🔍 Find my TV automatically** button: no need to look up the TV address in the TV menus.

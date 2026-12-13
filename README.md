@@ -1,4 +1,4 @@
-# TV Remote · Movie Night (version 0.5.0)
+# TV Remote · Movie Night (version 0.6.0)
 
 Control your smart TV from your Windows laptop over home Wi‑Fi, and pick films from your movies list.
 Works today with **LG TVs (webOS)**. Free. Nothing goes on the internet: the remote opens only on your laptop.
